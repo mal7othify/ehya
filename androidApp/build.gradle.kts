@@ -92,6 +92,12 @@ android {
       excludes += "/META-INF/{AL2.0,LGPL2.1}"
     }
   }
+
+  lint {
+    // False positive that fails the release build: MainActivity is a ComponentActivity and
+    // androidx.fragment resolves to 1.8.x, but lint reads the 1.1.0 that play-services-base declares.
+    disable += "InvalidFragmentVersionForActivityResult"
+  }
 }
 
 kotlin {
