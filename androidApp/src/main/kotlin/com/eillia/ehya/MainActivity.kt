@@ -35,6 +35,8 @@ class MainActivity : ComponentActivity() {
   /** Reminders arrive through Firebase Cloud Messaging, which needs this on Android 13+. */
   private fun requestNotificationPermissionIfNeeded() {
     if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return
+    // Without Google Play services no reminder can ever arrive, so there is nothing to ask for.
+    if (!PlayServices.isAvailable(this)) return
     val granted =
       ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) ==
         PackageManager.PERMISSION_GRANTED
