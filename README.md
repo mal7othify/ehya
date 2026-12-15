@@ -110,7 +110,14 @@ after changing it delete the app and restart the device.
 ./gradlew :webApp:wasmJsBrowserDistribution     # static site in webApp/build/dist/wasmJs/productionExecutable
 ```
 
+The site is a single `index.html`: a static landing page, and the Compose app, which only loads
+once "Play" is pressed. Pressing it appends `ehya.js`, whose `main()` mounts Compose into `#app`.
+Opening the site with `#play` in the URL skips the landing page and starts the app directly, and
+the browser's Back button returns to the landing page. The landing page lives in
+`webApp/src/wasmJsMain/resources/`; the app icon it shows is copied from `shared/` at build time.
+
 The web app needs a browser with WasmGC support: Chrome 119, Firefox 120, Safari 18.2 or newer.
+The landing page checks for it before loading the app and points older browsers to Google Play.
 
 ### Tests and checks
 
