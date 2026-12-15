@@ -27,3 +27,10 @@ kotlin {
     }
   }
 }
+
+// The landing page shows the app icon; reuse the SVG the apps are built from instead of a copy.
+tasks.named<ProcessResources>("wasmJsProcessResources") {
+  from(project(":shared").file("src/commonMain/composeResources/files/ehya-icon.svg")) {
+    into("assets")
+  }
+}

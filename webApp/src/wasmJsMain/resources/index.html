@@ -5,16 +5,202 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#363732">
   <meta name="description" content="إحياء: تطبيق يعرض السنن المهجورة لنُحييها مرة أخرى">
+  <meta property="og:title" content="إحياء">
+  <meta property="og:description" content="تطبيق يعرض السنن المهجورة لنُحييها مرة أخرى">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="screenshots/play.jpg">
   <title>إحياء</title>
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="apple-touch-icon" href="favicon.png">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div id="loading" aria-live="polite">
-    <div class="spinner" role="progressbar" aria-label="جارٍ التحميل"></div>
-    <p>إحياء</p>
-  </div>
-  <script type="application/javascript" src="ehya.js"></script>
+<!-- Landing page. Hidden once the app starts. -->
+<div class="landing" id="landing">
+  <header class="topbar">
+    <a class="brand" href="#top">
+      <img src="assets/ehya-icon.svg" alt="" width="36" height="36">
+      <span>إحياء</span>
+    </a>
+    <nav class="topnav" aria-label="روابط">
+      <a href="#features">المزايا</a>
+      <a href="#screens">لمحة</a>
+      <a href="https://github.com/mal7othify/ehya-android" rel="noopener">GitHub</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <img class="hero-logo" src="assets/ehya-icon.svg" alt="شعار إحياء" width="144" height="144">
+      <h1>أحيِ السنن المهجورة</h1>
+      <p class="lead">
+        إحياء يعرض السنن التي كادت تُنسى، مع نص الحديث ودرجته وكيفية أدائه، لتعود إلى يومك مرة أخرى.
+      </p>
+      <div class="actions">
+        <a class="button primary" href="#play" data-play>
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+            <path fill="currentColor" d="M8 5v14l11-7z"/>
+          </svg>
+          <span>العب الآن</span>
+        </a>
+        <a class="button secondary"
+           href="https://play.google.com/store/apps/details?id=com.eillia.ehya" rel="noopener">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <path fill="currentColor"
+                  d="M3.6 2.3 13 12l-9.4 9.7c-.3-.2-.6-.6-.6-1.1V3.4c0-.5.3-.9.6-1.1zm12 7.3L5.2 3.3l-.1-.1 8.6 8.6 1.9-2.2zm4.9 1.5c.6.4 1 .9 1 1.5s-.4 1.1-1 1.5l-2.7 1.5-2.3-2.3 2.3-2.3 2.7 2.1zM5.1 20.8l10.5-6.3-1.9-2.2-8.6 8.5z"/>
+          </svg>
+          <span>حمّل من Google Play</span>
+        </a>
+      </div>
+      <p class="hint">يعمل في المتصفح مباشرة، بلا تثبيت.</p>
+      <div class="notice" id="unsupported" role="alert" hidden>
+        <strong>متصفحك لا يدعم تشغيل إحياء في الويب بعد.</strong>
+        يلزم Chrome 119 أو Firefox 120 أو Safari 18.2 أو أحدث. يمكنك تحميل التطبيق من Google Play في
+        الأثناء.
+      </div>
+      <div class="notice" id="failed" role="alert" hidden>
+        <strong>تعذّر تحميل التطبيق.</strong>
+        تأكد من اتصالك بالإنترنت ثم أعد المحاولة.
+      </div>
+    </section>
+
+    <section class="features" id="features" aria-labelledby="features-title">
+      <h2 id="features-title">ماذا في إحياء؟</h2>
+      <ul class="cards">
+        <li class="card">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="currentColor" d="M4 6h16v2H4zm0 5h16v2H4zm0 5h10v2H4z"/>
+          </svg>
+          <h3>تصفّح السنن</h3>
+          <p>استعرض كل السنن، صنّفها حسب الفئة، وشارك أي سنة مع من تحب.</p>
+        </li>
+        <li class="card">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="currentColor"
+                  d="M18 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zm0 18H6V4h12zM8 7h8v2H8zm0 4h8v2H8zm0 4h5v2H8z"/>
+          </svg>
+          <h3>اقرأ الحديث</h3>
+          <p>افتح أي سنة لتقرأ نص الحديث ودرجته وطريقة أدائها.</p>
+        </li>
+        <li class="card">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="currentColor" d="M8 5v14l11-7z"/>
+          </svg>
+          <h3>جرّب والعب</h3>
+          <p>مرّر البطاقة يمينًا إذا جرّبت السنة، أو يسارًا لتعود إليك لاحقًا في الجولة.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="screens" id="screens" aria-labelledby="screens-title">
+      <h2 id="screens-title">لمحة من التطبيق</h2>
+      <div class="shots">
+        <figure>
+          <img src="screenshots/play.jpg" alt="بطاقة سنة في وضع اللعب" loading="lazy" width="486"
+               height="1080">
+          <figcaption>اللعب</figcaption>
+        </figure>
+        <figure>
+          <img src="screenshots/sunan.jpg" alt="قائمة السنن" loading="lazy" width="486"
+               height="1080">
+          <figcaption>السنن</figcaption>
+        </figure>
+        <figure>
+          <img src="screenshots/info.jpg" alt="صفحة طريقة اللعب" loading="lazy" width="486"
+               height="1080">
+          <figcaption>طريقة اللعب</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="cta">
+      <h2>جاهز؟</h2>
+      <a class="button primary" href="#play" data-play>
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+          <path fill="currentColor" d="M8 5v14l11-7z"/>
+        </svg>
+        <span>العب الآن</span>
+      </a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>إحياء مفتوح المصدر تحت رخصة MIT.</p>
+    <p>
+      <a href="https://github.com/mal7othify/ehya-android" rel="noopener">الشيفرة على GitHub</a>
+      <span aria-hidden="true">·</span>
+      <a href="mailto:ehyaapplication@gmail.com">ehyaapplication@gmail.com</a>
+    </p>
+  </footer>
+</div>
+
+<!-- The Compose app mounts here once ehya.js has loaded. -->
+<div id="app"></div>
+
+<div id="loading" aria-live="polite" hidden>
+  <div class="spinner" role="progressbar" aria-label="جارٍ التحميل"></div>
+  <p>إحياء</p>
+</div>
+
+<script>
+  (function () {
+    var started = false;
+    var body = document.body;
+    var loading = document.getElementById('loading');
+    var unsupported = document.getElementById('unsupported');
+    var failed = document.getElementById('failed');
+
+    // Kotlin/Wasm needs WasmGC. This tiny module declares a struct type, which only
+    // GC-capable engines accept.
+    function supportsWasmGc() {
+      try {
+        return WebAssembly.validate(new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0, 1, 5, 1, 95, 1, 120, 0]));
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function launch(pushHistory) {
+      if (started) return;
+      if (!supportsWasmGc()) {
+        unsupported.hidden = false;
+        unsupported.scrollIntoView({block: 'center'});
+        if (location.hash === '#play') history.replaceState(null, '', location.pathname + location.search);
+        return;
+      }
+      started = true;
+      failed.hidden = true;
+      if (pushHistory) history.pushState({play: true}, '', '#play');
+      body.classList.add('playing');
+      loading.hidden = false;
+      var script = document.createElement('script');
+      script.src = 'ehya.js';
+      script.onerror = function () {
+        started = false;
+        body.classList.remove('playing');
+        loading.hidden = true;
+        failed.hidden = false;
+        history.replaceState(null, '', location.pathname + location.search);
+      };
+      body.appendChild(script);
+    }
+
+    document.querySelectorAll('[data-play]').forEach(function (button) {
+      button.addEventListener('click', function (event) {
+        event.preventDefault();
+        launch(true);
+      });
+    });
+
+    // Back from the app returns to the landing page; forward re-enters the app.
+    window.addEventListener('popstate', function () {
+      var wantsPlay = location.hash === '#play';
+      if (started && !wantsPlay) location.reload();
+      else if (!started && wantsPlay) launch(false);
+    });
+
+    if (location.hash === '#play') launch(false);
+  })();
+</script>
 </body>
 </html>

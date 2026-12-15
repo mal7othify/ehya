@@ -1,35 +1,322 @@
+/* Brand palette, mirrored from shared/src/commonMain/kotlin/com/eillia/ehya/ui/theme/Color.kt */
+:root {
+  --olive: #363732;
+  --blackish: #232421;
+  --gainsboro: #DCE1E9;
+  --mauve: #816982;
+  --pink: #D4AFB9;
+  --yellow: #FFCE56;
+  --yellow-dark: #C89D22;
+  --muted: rgba(220, 225, 233, 0.72);
+  --line: rgba(220, 225, 233, 0.14);
+  --radius: 20px;
+  --content: 1040px;
+}
+
+/* Tajawal is already shipped for Compose; reuse those files instead of adding copies. */
+@font-face {
+  font-family: "Tajawal";
+  font-weight: 400;
+  font-display: swap;
+  src: url("composeResources/com.eillia.ehya.resources/font/tajawal_regular.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Tajawal";
+  font-weight: 500;
+  font-display: swap;
+  src: url("composeResources/com.eillia.ehya.resources/font/tajawal_medium.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Tajawal";
+  font-weight: 700;
+  font-display: swap;
+  src: url("composeResources/com.eillia.ehya.resources/font/tajawal_bold.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Tajawal";
+  font-weight: 800;
+  font-display: swap;
+  src: url("composeResources/com.eillia.ehya.resources/font/tajawal_extra_bold.ttf") format("truetype");
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+}
+
 html, body {
-  width: 100%;
-  height: 100%;
   margin: 0;
   padding: 0;
-  overflow: hidden;
-  background-color: #363732;
-  color: #DCE1E9;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  min-height: 100%;
+  background-color: var(--olive);
+  color: var(--gainsboro);
+  font-family: "Tajawal", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 18px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--yellow); text-decoration: none; }
+a:hover { text-decoration: underline; }
+h1, h2, h3 { line-height: 1.25; margin: 0; }
+p { margin: 0; }
+
+/* ---------- Landing page ---------- */
+
+.landing {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background:
+    radial-gradient(60% 40% at 50% -5%, rgba(255, 206, 86, 0.16), transparent 70%),
+    var(--olive);
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  max-width: var(--content);
+  width: 100%;
+  margin: 0 auto;
+  padding: 16px 24px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--gainsboro);
+  font-weight: 800;
+  font-size: 22px;
+}
+.brand:hover { text-decoration: none; }
+.brand img { border-radius: 9px; }
+
+.topnav {
+  display: flex;
+  gap: 22px;
+  font-weight: 500;
+}
+.topnav a { color: var(--muted); }
+.topnav a:hover { color: var(--gainsboro); text-decoration: none; }
+
+main {
+  flex: 1;
+}
+
+section {
+  max-width: var(--content);
+  margin: 0 auto;
+  padding: 48px 24px;
+}
+
+.hero {
+  text-align: center;
+  padding-top: 40px;
+  padding-bottom: 56px;
+}
+
+.hero-logo {
+  width: 144px;
+  height: 144px;
+  border-radius: 36px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+}
+
+.hero h1 {
+  font-size: clamp(34px, 6vw, 56px);
+  font-weight: 800;
+  margin-top: 28px;
+  color: var(--yellow);
+}
+
+.lead {
+  max-width: 34em;
+  margin: 16px auto 0;
+  font-size: clamp(18px, 2.2vw, 22px);
+  color: var(--muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 32px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 26px;
+  border-radius: 999px;
+  font-size: 18px;
+  font-weight: 700;
+  transition: transform 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
+}
+.button:hover { text-decoration: none; transform: translateY(-1px); }
+.button:active { transform: translateY(0); }
+.button:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+.button svg { flex: none; }
+
+.button.primary {
+  background: var(--yellow);
+  color: var(--olive);
+  box-shadow: 0 10px 30px rgba(255, 206, 86, 0.25);
+}
+.button.primary:hover { background: #FFD66E; }
+
+.button.secondary {
+  background: transparent;
+  color: var(--gainsboro);
+  border: 1.5px solid var(--line);
+}
+.button.secondary:hover { border-color: var(--gainsboro); }
+
+.hint {
+  margin-top: 14px;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.notice {
+  max-width: 36em;
+  margin: 24px auto 0;
+  padding: 14px 18px;
+  border-radius: 14px;
+  background: rgba(212, 175, 185, 0.14);
+  border: 1px solid rgba(212, 175, 185, 0.45);
+  color: var(--gainsboro);
+  font-size: 16px;
+}
+.notice strong { display: block; color: var(--pink); margin-bottom: 4px; }
+
+.features h2,
+.screens h2,
+.cta h2 {
+  text-align: center;
+  font-size: clamp(26px, 4vw, 34px);
+  font-weight: 800;
+  margin-bottom: 28px;
+}
+
+.cards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px;
+}
+
+.card {
+  padding: 26px 24px;
+  border-radius: var(--radius);
+  background: var(--blackish);
+  border: 1px solid var(--line);
+}
+.card svg {
+  width: 40px;
+  height: 40px;
+  padding: 8px;
+  border-radius: 12px;
+  color: var(--olive);
+  background: var(--pink);
+}
+.card h3 { font-size: 21px; font-weight: 700; margin-top: 16px; }
+.card p { margin-top: 8px; color: var(--muted); font-size: 17px; }
+
+.shots {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 24px;
+  max-width: 820px;
+  margin: 0 auto;
+}
+.shots figure { margin: 0; text-align: center; }
+.shots img {
+  width: 100%;
+  height: auto;
+  border-radius: 24px;
+  border: 1px solid var(--line);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+}
+.shots figcaption { margin-top: 12px; color: var(--muted); font-weight: 500; }
+
+.cta {
+  text-align: center;
+  padding-top: 24px;
+  padding-bottom: 72px;
+}
+.cta h2 { margin-bottom: 18px; }
+
+.footer {
+  border-top: 1px solid var(--line);
+  padding: 24px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 15px;
+}
+.footer p + p { margin-top: 6px; }
+.footer span { margin: 0 10px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .button { transition: none; }
+}
+
+@media (max-width: 560px) {
+  .topnav { display: none; }
+  section { padding: 36px 20px; }
+  .hero { padding-top: 24px; }
+  .hero-logo { width: 112px; height: 112px; border-radius: 28px; }
+  .actions .button { width: 100%; justify-content: center; }
+}
+
+/* ---------- The app ---------- */
+
+/* Compose mounts a canvas sized to this container, so it must fill the viewport exactly. */
+#app {
+  display: none;
+  position: fixed;
+  inset: 0;
 }
 
 canvas {
   outline: none;
 }
 
+body.playing {
+  overflow: hidden;
+}
+body.playing .landing { display: none; }
+body.playing #app { display: block; }
+
 #loading {
   position: fixed;
   inset: 0;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 16px;
+  background: var(--olive);
   font-size: 20px;
   font-weight: 700;
 }
+#loading[hidden] { display: none; }
 
 .spinner {
   width: 40px;
   height: 40px;
   border: 4px solid rgba(255, 206, 86, 0.25);
-  border-top-color: #FFCE56;
+  border-top-color: var(--yellow);
   border-radius: 50%;
   animation: spin 1s linear infinite;
 }
