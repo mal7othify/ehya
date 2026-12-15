@@ -71,6 +71,9 @@ it is created from `androidApp/google-services.placeholder.json` and Firebase st
 enable push notifications, analytics and crash reports, replace it with the file from your Firebase
 project.
 
+Firebase is started from `EhyaApplication` only when Google Play services is installed and enabled.
+On devices without it the app runs the same, but no Firebase or Play services code is initialised.
+
 Release signing reads `keystore.properties` in the project root (see `androidApp/build.gradle.kts`).
 Without that file the release build is unsigned.
 
