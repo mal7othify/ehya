@@ -14,10 +14,19 @@ plugins {
 kotlin {
   android {
     namespace = "com.eillia.ehya.shared"
-    compileSdk =
-      libs.versions.android.compileSdk
-        .get()
-        .toInt()
+    compileSdk {
+      version =
+        release(
+          libs.versions.android.compileSdk
+            .get()
+            .toInt()
+        ) {
+          minorApiLevel =
+            libs.versions.android.compileSdkMinor
+              .get()
+              .toInt()
+        }
+    }
     minSdk =
       libs.versions.android.minSdk
         .get()
@@ -44,6 +53,11 @@ kotlin {
   @OptIn(ExperimentalWasmDsl::class)
   wasmJs {
     browser()
+    // Compose UI tests need the Skiko runtime bundled by webpack, which only happens for an executable.
+    binaries.executable()
+    compilerOptions {
+      optIn.add("kotlin.js.ExperimentalWasmJsInterop")
+    }
   }
 
   compilerOptions {
@@ -108,7 +122,7 @@ kotlin {
     wasmJsMain.dependencies {
       implementation(libs.sqlite.web)
       implementation(libs.kotlinx.browser)
-      implementation(npm("ehya-sqlite-worker", layout.projectDirectory.dir("webWorker").asFile))
+      npm("ehya-sqlite-worker", layout.projectDirectory.dir("webWorker").asFile)
     }
   }
 }

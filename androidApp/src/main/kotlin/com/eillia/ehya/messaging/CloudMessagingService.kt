@@ -21,7 +21,7 @@ import com.google.firebase.messaging.FirebaseMessagingService
 import com.google.firebase.messaging.RemoteMessage
 
 class CloudMessagingService : FirebaseMessagingService() {
-  override fun onNewToken(token: String) {
+  override fun onRegistered(token: String) {
     Logger.d { "FCM token refreshed" }
   }
 
