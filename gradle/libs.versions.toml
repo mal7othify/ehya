@@ -1,6 +1,6 @@
 [versions]
 # App
-app-versionCode = "28"
+app-versionCode = "36"
 app-versionName = "3.0.0"
 android-compileSdk = "37"
 android-compileSdkMinor = "2"
