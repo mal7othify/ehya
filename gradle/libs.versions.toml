@@ -24,7 +24,7 @@ jetbrains-navigation3 = "1.2.0"
 
 # AndroidX
 androidx-activity = "1.13.0"
-androidx-core = "1.19.1"
+androidx-core = "1.20.0"
 androidx-core-splashscreen = "1.2.0"
 androidx-test-ext-junit = "1.3.0"
 androidx-test-runner = "1.7.0"
